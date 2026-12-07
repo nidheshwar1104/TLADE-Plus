@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-semibold">Dashboard</h4>
+        <small class="text-muted">Overview of your activity</small>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">Total Files</h6>
+            <h3>{{ total_files }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">LOW</h6>
+            <h3 class="text-success">{{ total_low }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">MEDIUM</h6>
+            <h3 class="text-warning">{{ total_medium }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">HIGH</h6>
+            <h3 class="text-danger">{{ total_high }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- ADMIN ONLY -->
+{% if role == "admin" %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">Total Users</h6>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- LAST UPLOAD -->
+<div class="card p-3 mb-4">
+    <h6 class="text-muted">Last Upload</h6>
+    <p class="mb-0">
+        {% if history %}
+            {{ history[0][3] }}
+        {% else %}
+            No uploads yet
+        {% endif %}
+    </p>
+</div>
+
+<!-- FILE HISTORY -->
+<div class="card p-4">
+
+    <h5 class="mb-3">📜 File History</h5>
+
+    {% if history %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>File Name</th>
+                    <th>Encryption</th>
+                    <th>CID</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for file in history %}
+                <tr>
+
+                    <td>
+                        <i class="bi bi-file-earmark-text me-2 text-primary"></i>
+                        {{file[0]}}
+                    </td>
+
+                    <td>
+                        <span class="badge 
+                            {% if file[2] == 'HIGH' %}
+                                bg-danger
+                            {% elif file[2] == 'MEDIUM' %}
+                                bg-warning text-dark
+                            {% else %}
+                                bg-success
+                            {% endif %}
+                        ">
+                            {{file[2]}}
+                        </span>
+                    </td>
+
+                    <td>
+                        <small class="text-muted">{{file[1][:20]}}...</small>
+                    </td>
+
+                    <td>
+                        <small class="text-muted">{{file[3]}}</small>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-folder2-open fs-1"></i>
+            <p class="mt-2">No files uploaded yet</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

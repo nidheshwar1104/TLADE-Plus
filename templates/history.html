@@ -1,0 +1,93 @@
+{% extends "base.html" %} {% block title %}History{% endblock %} {% block
+content %}
+
+<div class="card p-4">
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">📜 File History</h5>
+  </div>
+
+  {% if history %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>File</th>
+          <th>Encryption</th>
+          <th>CID</th>
+          <th>Date</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for file in history %}
+        <tr>
+          <!-- FILE NAME -->
+          <td>
+            <i class="bi bi-file-earmark-text text-primary me-2"></i>
+            {{file[0]}}
+          </td>
+
+          <!-- ENCRYPTION -->
+          <td>
+            <span
+              class="badge {% if file[2]=='HIGH' %} bg-danger {% elif file[2]=='MEDIUM' %} bg-warning text-dark {% else %} bg-success {% endif %}"
+            >
+              {{file[2]}}
+            </span>
+          </td>
+
+          <!-- CID -->
+          <td>
+            <small title="{{file[1]}}"> {{file[1][:12]}}... </small>
+            <button
+              onclick="copyCID('{{file[1]}}')"
+              class="btn btn-sm btn-outline-secondary ms-1"
+            >
+              <i class="bi bi-clipboard"></i>
+            </button>
+          </td>
+
+          <!-- DATE -->
+          <td>
+            <small class="text-muted">{{file[3]}}</small>
+          </td>
+
+          <!-- ACTIONS -->
+          <td class="text-center">
+            <a
+              href="/view_encrypted/{{file[1]}}"
+              class="btn btn-sm btn-warning"
+            >
+              🔒 Download Encrypted
+            </a>
+
+            <a href="/decrypt/{{file[1]}}" class="btn btn-sm btn-success">
+              🔓 Decrypt
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% else %}
+  <!-- EMPTY STATE -->
+  <div class="text-center text-muted py-5">
+    <i class="bi bi-folder2-open fs-1"></i>
+    <p class="mt-2">No file history found</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- SCRIPT -->
+<script>
+  function copyCID(cid) {
+    navigator.clipboard.writeText(cid);
+    alert("CID copied!");
+  }
+</script>
+
+{% endblock %}

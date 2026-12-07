@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OTP Verification</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .card {
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.4);
+        color: white;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .otp-input {
+        width: 50px;
+        height: 50px;
+        text-align: center;
+        font-size: 20px;
+        border-radius: 10px;
+        border: none;
+        margin: 5px;
+      }
+
+      .otp-input:focus {
+        outline: none;
+        box-shadow: 0 0 10px #00f2fe;
+      }
+
+      .btn-custom {
+        border-radius: 30px;
+        padding: 10px;
+        font-weight: bold;
+      }
+
+      .icon-lock {
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card p-4 text-center" style="width: 380px">
+      <div class="icon-lock">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+
+      <h4 class="mb-2">Verify OTP</h4>
+      <p class="mb-3">Enter the 6-digit code sent to your email</p>
+
+      {% if error %}
+      <div class="alert alert-danger">{{error}}</div>
+      {% endif %}
+
+      <form method="POST">
+        <!-- 🔥 OTP BOXES -->
+        <div class="d-flex justify-content-center mb-3">
+          <input type="text" maxlength="1" class="otp-input" required />
+          <input type="text" maxlength="1" class="otp-input" required />
+          <input type="text" maxlength="1" class="otp-input" required />
+          <input type="text" maxlength="1" class="otp-input" required />
+          <input type="text" maxlength="1" class="otp-input" required />
+          <input type="text" maxlength="1" class="otp-input" required />
+        </div>
+
+        <!-- Hidden full OTP -->
+        <input type="hidden" name="otp" id="otp" />
+
+        <button class="btn btn-info w-100 btn-custom">Verify 🔓</button>
+      </form>
+
+      <!-- Resend -->
+      <!-- <div class="mt-3">
+        <small>Didn't receive code?</small><br />
+        <a href="/resend_otp" class="text-white fw-bold">Resend OTP</a>
+      </div> -->
+    </div>
+
+    <!-- JS for OTP auto-fill -->
+    <script>
+      const inputs = document.querySelectorAll(".otp-input");
+      const hiddenInput = document.getElementById("otp");
+
+      inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+          if (input.value.length === 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+
+          updateOTP();
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && index > 0 && input.value === "") {
+            inputs[index - 1].focus();
+          }
+        });
+      });
+
+      function updateOTP() {
+        let otp = "";
+        inputs.forEach((input) => (otp += input.value));
+        hiddenInput.value = otp;
+      }
+    </script>
+  </body>
+</html>

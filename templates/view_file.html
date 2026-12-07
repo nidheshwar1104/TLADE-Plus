@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}View File{% endblock %}
+
+{% block content %}
+
+<div class="card p-4">
+
+    <h5 class="mb-3">📄 {{filename}}</h5>
+
+    {% if type == "text" %}
+        <pre style="white-space: pre-wrap;">{{content}}</pre>
+
+    {% elif type == "image" %}
+        <img src="data:image/png;base64,{{content}}" class="img-fluid"/>
+
+  {% elif type == "pdf" %}
+    <object data="data:application/pdf;base64,{{content}}" 
+            type="application/pdf" 
+            width="100%" 
+            height="600px">
+        <p>Your browser does not support PDFs.
+           <a href="data:application/pdf;base64,{{content}}">Download PDF</a>
+        </p>
+    </object>
+{% endif %}
+    <a href="/decrypt/{{request.path.split('/')[-1]}}?download=true" 
+       class="btn btn-primary mt-3">
+        ⬇ Download
+    </a>
+
+</div>
+
+{% endblock %}

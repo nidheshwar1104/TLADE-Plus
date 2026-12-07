@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .card {
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.2);
+        color: white;
+        animation: fadeSlide 1s ease;
+      }
+
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .form-control {
+        border-radius: 10px;
+        border: none;
+      }
+
+      .btn-custom {
+        border-radius: 30px;
+        padding: 10px;
+        font-weight: bold;
+      }
+
+      .toggle-eye {
+        position: absolute;
+        right: 15px;
+        top: 38px;
+        cursor: pointer;
+        color: #333;
+      }
+
+      .title {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <div class="card p-4">
+            <h2 class="text-center title mb-3">🔐 Welcome Back</h2>
+            <p class="text-center">Login to Secure Cloud System</p>
+
+            <!-- ERROR ALERT -->
+            {% if error %}
+            <div class="alert alert-danger text-center">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+              <!-- Mobile -->
+              <div class="mb-3">
+                <label><i class="bi bi-envelope-fill"></i> Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <!-- Password -->
+              <div class="mb-3 position-relative">
+                <label><i class="bi bi-lock-fill"></i> Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter password"
+                  required
+                />
+                <i
+                  class="bi bi-eye-fill toggle-eye"
+                  onclick="togglePassword()"
+                ></i>
+              </div>
+
+              <!-- Remember Me -->
+              <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="remember" />
+                <label class="form-check-label" for="remember"
+                  >Remember me</label
+                >
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 btn-custom">
+                Login 🚀
+              </button>
+            </form>
+
+            <div class="text-center mt-3">
+              <small>New here?</small><br />
+              <a href="/register" class="text-white fw-bold"
+                >Create an account</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+      function togglePassword() {
+        let pwd = document.getElementById("password");
+        let icon = document.querySelector(".toggle-eye");
+
+        if (pwd.type === "password") {
+          pwd.type = "text";
+          icon.classList.remove("bi-eye-fill");
+          icon.classList.add("bi-eye-slash-fill");
+        } else {
+          pwd.type = "password";
+          icon.classList.remove("bi-eye-slash-fill");
+          icon.classList.add("bi-eye-fill");
+        }
+      }
+    </script>
+  </body>
+</html>
